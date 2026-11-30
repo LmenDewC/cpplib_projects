@@ -1,7 +1,7 @@
 #ifndef WORI_H
 #define WORI_H
-#include<type_shit>
-#include<adclib.h>
+#include</usr/include/type_shit>
+#include</usr/include/adclib.h>
 
 #define newL ass_out("\n",1)
 #define clr ass_out("\033[2J\033[H",11)
@@ -39,6 +39,12 @@ inline void wrout(const T& input){
         }
         ass_out(buffer,length);
     }
+}
+
+template<typename T, typename... Args>
+inline void wrout(const T& input, const Args&... rest){
+    wrout(input);
+    wrout(rest...);
 }
 
 template<typename C>

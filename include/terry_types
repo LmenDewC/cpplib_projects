@@ -5,7 +5,7 @@ namespace{
     typedef int I32;
     typedef long long I64;
     typedef long IW32;
-    typedef unsigned UI16;
+    typedef unsigned short UI16;
     typedef unsigned int UI32;
     typedef unsigned long long UI64;
     typedef unsigned long UIW32;

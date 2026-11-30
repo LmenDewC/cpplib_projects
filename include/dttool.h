@@ -1,7 +1,7 @@
 #ifndef DTTOOL_H
 #define DTTOOL_H
-#include<cmath.h>
-#include<type_shit>
+#include</usr/include/cmath.h>
+#include</usr/include/type_shit>
 
 template<typename dtl>
 inline int length(const dtl& input){

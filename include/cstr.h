@@ -1,7 +1,7 @@
 #ifndef CSTR_H
 #define CSTR_H
-#include<dttool.h>
-
+#include</usr/include/dttool.h>
+#include</usr/include/alloc.h>
 struct cstr{
 private:
     char* text;

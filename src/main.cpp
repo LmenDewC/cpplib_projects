@@ -1,6 +1,10 @@
 #include<wori.h>
 
+
+
 int main(){
-    wrout("hello");newL;
+    char input[256];
+    long byte=read(INPUT,input,256);
+    write(OUTPUT,input,byte);
     return 0;
 }

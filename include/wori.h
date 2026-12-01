@@ -13,7 +13,7 @@ template<typename T>
 inline void wrout(const T& input){
     using U=ts::decay_t<T>;
     static_assert(!ts::is_nullptr<U>{},
-    "\033[31mTrying to output a nullptr?...Nice try bro \033[32m-kai(the author)\033[0m");
+    "Trying to output a nullptr?...Nice try bro -kai(the author)");
     if constexpr(ts::is_conv<T,const char*>{}){
         const char* text=input;
         long length=0;

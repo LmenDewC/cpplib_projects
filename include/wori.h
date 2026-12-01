@@ -86,31 +86,31 @@ inline C rin(){
     return resultA;
 }
 
-long ass_in(char* buf,unsigned long len){
+inline long ass_in(char* buf, unsigned long len) {
     long result;
+
     asm volatile(
-        "mov x0,#0\n\t"
-        "mov x1,%1\n\t"
-        "mov x2,%2\n\t"
-        "mov x8,#63\n\t"
-        "svc #0\n"
-        :"=r"(result)
-        :"r"(buf),"r"(len)
-        :"x0","x1","x2","x8","memory"
+        "syscall"
+        : "=a"(result)
+        : "0"(0L),       // syscall number: read
+          "D"(0L),       // stdin
+          "S"(buf),      // buffer
+          "d"(len)       // length
+        : "rcx", "r11", "memory"
     );
+
     return result;
 }
 
-inline void ass_out(const char* buf,unsigned long len){
+inline void ass_out(const char* buf, unsigned long len) {
     asm volatile(
-      "mov x0,#1\n\t"
-      "mov x1,%0\n\t"
-      "mov x2,%1\n\t"
-      "mov x8,#64\n\t"
-      "svc #0\n"
-      :
-      :"r"(buf),"r"(len)
-      :"x0","x1","x2","x8","memory"
+        "syscall"
+        :
+        : "a"(1L),       // syscall number: write
+          "D"(1L),       // stdout
+          "S"(buf),      // buffer
+          "d"(len)       // length
+        : "rcx", "r11", "memory"
     );
 }
 #endif

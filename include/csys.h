@@ -97,6 +97,13 @@ long close(int fd){
     return x0;
 }
 
+<<<<<<< HEAD
+=======
+//fd
+#define INPUT 0
+#define OUTPUT 1
+
+>>>>>>> d565e20 (hehe)
 long write(long fd,const char* buf,unsigned long size){
     register long x0 asm("x0")=fd;
     register const char* x1 asm("x1")=buf;
@@ -122,6 +129,7 @@ long read(long fd,char* buf, unsigned long size){
         :"r"(x1),"r"(x2),"r"(x8)
         :"memory"
     );
+<<<<<<< HEAD
     /*
      *	when using read function, 2 additional bytes are added
      *	first accidental additional byte is a '\n'
@@ -130,6 +138,9 @@ long read(long fd,char* buf, unsigned long size){
      *	adds a null terminator
      */
     if(fd==INPUT)x0-=2;
+=======
+    if(buf[x0]=='\n'||buf[x0]=='\0')x0-=1;
+>>>>>>> d565e20 (hehe)
     return x0;
 }
 

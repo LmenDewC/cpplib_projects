@@ -1,5 +1,6 @@
 #include<wori.h>
 #include<csys.h>
+<<<<<<< HEAD
 #include<cstr.h>
 
 int main(int argc,char** argv){
@@ -29,5 +30,13 @@ int main(int argc,char** argv){
     */
 
     close(fd);
+=======
+#include<dttool.h>
+
+int main(){
+    char buf[256];
+    long byte=read(INPUT,buf,256);
+    wrout(buf[4]);
+>>>>>>> d565e20 (hehe)
     return 0;
 }

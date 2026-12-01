@@ -1,9 +1,16 @@
 #!/bin/bash
-if [ "$LEMON" != "set" ]; then
+
+#try using export ENV_VAR=gcc -E -x c - v | grep '^ /'
+#or ENV_VAR=find /usr /lib /opt -type d -path "*/include/c++" -print -quit 2>/dev/null
+
+#first install in a new terminal
+if [[ "$LEMON" != "set" && "$INCDIR" == "" ]]; then
     export LEMON=set
-    dir=$(find / -type d -name "c++" -print -quit 2>/dev/null)
+    dir=$(find /usr /lib /opt -type d -path "*/include/c++" -print -quit 2>/dev/null)
     export INCDIR=$dir
-    echo "Global Variables set, type ./install.sh again"
+    if [ "$INCDIR" ==  "" ]; then
+	echo "Couldn't find /usr/include, install the second time using source ./install.sh"
+    fi
 elif [ "$LEMON" = "set" ]; then
     if [ "$#" != 1 ]; then
         echo "Usage: ./install all or ./install <filename>"

@@ -1,5 +1,10 @@
 #ifndef CSYS_H
 #define CSYS_H
+
+//FILE DESCRIPTORS
+#define INPUT 0
+#define OUTPUT 1
+/********************/
 #define AT_FDCWD -100
 //FLAGS
 //ACCESS MODES
@@ -92,10 +97,6 @@ long close(int fd){
     return x0;
 }
 
-//fd
-#define READ 0
-#define WRITE 1
-
 long write(long fd,const char* buf,unsigned long size){
     register long x0 asm("x0")=fd;
     register const char* x1 asm("x1")=buf;
@@ -121,6 +122,14 @@ long read(long fd,char* buf, unsigned long size){
         :"r"(x1),"r"(x2),"r"(x8)
         :"memory"
     );
+    /*
+     *	when using read function, 2 additional bytes are added
+     *	first accidental additional byte is a '\n'
+     *	second accidental additional byte is still a mystery
+     *	it shows a null terminator though read doesnt automatically
+     *	adds a null terminator
+     */
+    if(fd==INPUT)x0-=2;
     return x0;
 }
 

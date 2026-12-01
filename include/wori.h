@@ -1,7 +1,7 @@
 #ifndef WORI_H
 #define WORI_H
-#include</usr/include/type_shit>
-#include</usr/include/adclib.h>
+#include<type_shit>
+#include<adclib.h>
 
 #define newL ass_out("\n",1)
 #define clr ass_out("\033[2J\033[H",11)

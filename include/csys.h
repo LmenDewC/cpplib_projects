@@ -149,7 +149,16 @@ inline long lstat(const char* filename, struct stat* statbuf){
     return result;
 }
 
-
+long execve(const char* filename,const char* const* argv,const char* const* envp){
+    long result;
+    asm volatile(
+        "syscall\n"
+        :"=a"(result)
+        :"a"(59L),"D"(filename),"S"(argv),"d"(envp)
+        :"rcx","r11","memory"
+    );
+    return result;
+}
 
 
 long getcwd(char* buf,unsigned long size){

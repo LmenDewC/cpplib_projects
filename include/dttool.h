@@ -41,7 +41,7 @@ inline int length(const dtl& input){
 inline bool cchar_cmpr(const char* csl1,const char* csl2){
     bool result;
     if(length(csl1)==length(csl2)){
-        for(int i=0;i<sizeof(csl1);i++){
+        for(int i=0;i<length(csl1);i++){
             if(csl1[i]==csl2[i]){
                 result=true;
                 continue;

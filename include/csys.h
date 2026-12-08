@@ -57,6 +57,61 @@
 #define S_IXOTH 0001
 #define S_IRWXO 0007
 
+// FD FLAGS
+#define FD_CLOEXEC      00000001
+
+// FCNTL COMMANDS
+#define F_DUPFD         0
+#define F_GETFD         1
+#define F_SETFD         2
+#define F_GETFL         3
+#define F_SETFL         4
+#define F_GETLK         5
+#define F_SETLK         6
+#define F_SETLKW        7
+#define F_SETOWN        8
+#define F_GETOWN        9
+#define F_SETSIG        10
+#define F_GETSIG        11
+#define F_SETOWN_EX     15
+#define F_GETOWN_EX     16
+#define F_GETOWNER_UIDS 17
+
+// OPEN FILE DESCRIPTION LOCKING
+#define F_OFD_GETLK     36
+#define F_OFD_SETLK     37
+#define F_OFD_SETLKW    38
+
+// LOCK TYPES
+#define F_RDLCK         0
+#define F_WRLCK         1
+#define F_UNLCK         2
+
+// BSD LOCKING
+#define LOCK_SH         1
+#define LOCK_EX         2
+#define LOCK_NB         4
+#define LOCK_UN         8
+#define LOCK_MAND       32
+#define LOCK_READ       64
+#define LOCK_WRITE      128
+#define LOCK_RW         192
+
+// FILE OWNER TYPES
+#define F_OWNER_TID     0
+#define F_OWNER_PID     1
+#define F_OWNER_PGRP    2
+
+// OTHER FLAGS
+#define F_LINUX_SPECIFIC_BASE 1024
+#define F_EXLCK         4
+#define F_SHLCK         8
+
+// SEEK ORIGIN
+#define SEEK_SET 0
+#define SEEK_CUR 1
+#define SEEK_END 2
+
 long open(const char* path,unsigned long flags,int modes){
     register long x0 asm("x0")=AT_FDCWD;
     register const char* x1 asm("x1")=path;
@@ -130,6 +185,7 @@ long read(long fd,char* buf, unsigned long size){
         :"memory"
     );
 <<<<<<< HEAD
+<<<<<<< HEAD
     /*
      *	when using read function, 2 additional bytes are added
      *	first accidental additional byte is a '\n'
@@ -141,6 +197,8 @@ long read(long fd,char* buf, unsigned long size){
 =======
     if(buf[x0]=='\n'||buf[x0]=='\0')x0-=1;
 >>>>>>> d565e20 (hehe)
+=======
+>>>>>>> 5c2e566 (added dray, and init_list)
     return x0;
 }
 
@@ -213,4 +271,50 @@ inline void chdir(const char* buf){
         :"x0","x8","memory"
     );
 }
+<<<<<<< HEAD
 #endif
+=======
+
+long fcntl(int fd, unsigned long cmd,unsigned long arg){
+    register int x0 asm("x0")=fd;
+    register unsigned long x1 asm("x1")=cmd;
+    register unsigned long x2 asm("x2")=arg;
+    register unsigned int x8 asm("x8")=25;
+    asm volatile(
+        "svc #0\n"
+        :"+r"(fd)
+        :"r"(x0),"r"(x1),"r"(x2),"r"(x8)
+        :"memory"
+    );
+    return fd;
+}
+
+long lseek(long fd,long offset,unsigned long whence){
+    register long x0 asm("x0")=fd;
+    register long x1 asm("x1")=offset;
+    register unsigned long x2 asm("x2")=whence;
+    register long x8 asm("x8")=62;
+    asm volatile(
+        "svc #0\n"
+        :"+r"(x0)
+        :"r"(x1),"r"(x2),"r"(x8)
+        :"memory"
+    );
+    return x0;
+}
+
+long ftruncate(long fd,long length){
+    register long x0 asm("x0")=fd;
+    register long x1 asm("x1")=length;
+    register long x8 asm("x8")=46;
+    asm volatile(
+        "svc #0\n"
+        :"+r"(x0)
+        :"r"(x1),"r"(x8)
+        :"memory"
+    );
+    return x0;
+}
+
+#endif
+>>>>>>> 5c2e566 (added dray, and init_list)

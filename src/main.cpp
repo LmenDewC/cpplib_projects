@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 #include<wori.h>
 #include<csys.h>
 <<<<<<< HEAD
@@ -40,3 +41,6 @@ int main(){
 >>>>>>> d565e20 (hehe)
     return 0;
 }
+=======
+
+>>>>>>> 5c2e566 (added dray, and init_list)

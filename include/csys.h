@@ -254,9 +254,6 @@ inline void chdir(const char* buf){
         :"x0","x8","memory"
     );
 }
-<<<<<<< HEAD
-#endif
-=======
 
 long fcntl(int fd, unsigned long cmd,unsigned long arg){
     register int x0 asm("x0")=fd;
@@ -300,4 +297,3 @@ long ftruncate(long fd,long length){
 }
 
 #endif
->>>>>>> 5c2e566 (added dray, and init_list)
